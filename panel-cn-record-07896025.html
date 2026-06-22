@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>lyu · 入口小记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', sans-serif;
+            background-color: #f5f3f0;
+            color: #26211e;
+            line-height: 1.7;
+            font-weight: 350;
+            letter-spacing: 0.02em;
+        }
+
+        .hero {
+            background: #1a1c1d;
+            background-image: radial-gradient(ellipse at 30% 40%, #2b2f31 0%, #141617 90%);
+            min-height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 2rem 3rem;
+            color: #eae6df;
+            text-align: center;
+            border-bottom: 1px solid #3b3c3d;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 340;
+            letter-spacing: 0.1rem;
+            margin-bottom: 0.25rem;
+            color: #f0ebe2;
+            word-break: keep-all;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            opacity: 0.78;
+            font-weight: 300;
+            max-width: 580px;
+            margin: 0.6rem auto 0;
+            border-top: 1px solid rgba(220, 210, 195, 0.18);
+            padding-top: 1.2rem;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 2.8rem 1.8rem 3.5rem;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: #3f3a36;
+            border-left: 3px solid #b7a288;
+            padding-left: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-weight: 350;
+        }
+
+        .lead a {
+            color: #a5835e;
+            transition: color 0.25s ease, border-color 0.2s;
+            text-decoration: none;
+            border-bottom: 1px solid #d5c9bb;
+            font-weight: 420;
+        }
+
+        .lead a:hover {
+            color: #7a5f3f;
+            border-bottom-color: #a5835e;
+        }
+
+        .chapter {
+            margin-bottom: 2.8rem;
+        }
+
+        .chapter h2 {
+            font-size: 1.5rem;
+            font-weight: 380;
+            letter-spacing: 0.03rem;
+            color: #332d28;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e2d9cf;
+        }
+
+        .chapter p {
+            margin-bottom: 1.2rem;
+            text-align: justify;
+            word-break: break-word;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 1.2rem;
+        }
+
+        .feature-item {
+            background: #fffcf8;
+            border-radius: 12px;
+            padding: 1.3rem 1rem 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #ede7df;
+            transition: transform 0.25s ease, border-color 0.2s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px);
+            border-color: #cfc1b0;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            font-weight: 420;
+            margin-bottom: 0.4rem;
+            color: #4e443c;
+            letter-spacing: 0.02rem;
+        }
+
+        .feature-item p {
+            font-size: 0.93rem;
+            color: #625a52;
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        .scene-note {
+            background: #f0ebe4;
+            padding: 1.5rem 1.8rem;
+            border-radius: 16px;
+            margin: 2.2rem 0;
+            border-left: 4px solid #b7a288;
+        }
+
+        .scene-note p {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-mini {
+            margin: 2rem 0 1.5rem;
+            border-top: 1px dashed #d9cec0;
+            padding-top: 1.8rem;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.7rem;
+            padding: 0.5rem 0.2rem;
+            border-bottom: 1px solid #e8dfd4;
+        }
+
+        .faq-mini summary {
+            font-weight: 420;
+            color: #3b332e;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .faq-mini summary::before {
+            content: "↪";
+            color: #b7a288;
+            font-size: 1rem;
+        }
+
+        .faq-mini details p {
+            color: #4f4841;
+            margin: 0.5rem 0 0.2rem 1rem;
+            font-size: 0.94rem;
+        }
+
+        .gentle-end {
+            margin-top: 3rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid #e2d9cf;
+            font-style: normal;
+            color: #544b43;
+        }
+
+        .gentle-end a {
+            color: #a5835e;
+            text-decoration: none;
+            border-bottom: 1px solid #d5c9bb;
+            font-weight: 410;
+        }
+
+        .gentle-end a:hover {
+            color: #7a5f3f;
+            border-bottom-color: #a5835e;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: #88807a;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 540px) {
+            .hero {
+                min-height: 30vh;
+                padding: 3rem 1.2rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .container {
+                padding: 2rem 1rem 2.5rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .lead {
+                padding-left: 1rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>leyu · 页面入口简述</h1>
+        <div class="sub">一条稳定的路径，不多绕一步</div>
+    </section>
+
+    <main class="container">
+        <div class="lead">
+            我们时常需要一个简洁、可靠的入口。对许多人来说，<a href="https://panel-cn-leyu.com">leyu</a> 就是这样一处地址。
+            页面结构干净，信息组织直接，没有多余的跳转。它更像一道安静的走廊，指向你原本要去的地方。
+        </div>
+
+        <section class="chapter">
+            <h2>为什么需要「稳定入口」</h2>
+            <p>在纷繁的网络环境里，一个固定、不轻易变动的链接本身就是一种承诺。你不需要每次重新搜索、对比、猜测。无论是日常浏览还是临时需要，<a href="https://panel-cn-leyu.com">leyu</a> 保持着一贯的响应风格，页面内容聚焦，排版遵循基本的信息层级。对使用者来说，这节省了反复确认的精力和时间。</p>
+        </section>
+
+        <section class="chapter">
+            <h2>这个页面所侧重的</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>直接的说明</h3>
+                    <p>页面以文字说明为主，不堆砌图片或动态素材，浏览时注意力更集中。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>克制的引导</h3>
+                    <p>链接与功能按钮都服务于明确的用途，不掺杂无关弹窗或过度提示。</p>
+                </div>
+                <div class="feature-item">
+                    <h3>明快的结构</h3>
+                    <p>标题、段落、列表遵循自然的阅读节奏，扫视或细读都能快速理解。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="chapter scene-note">
+            <p><strong>一个日常场景</strong> · 你打开笔记，里面记录了一行链接。粘贴、回车，界面就加载完成。没有中间页，没有等待广告。你原本要做什么，下一秒就可以继续。这种连贯感，常常被低估，却正是 <a href="https://panel-cn-leyu.com">leyu</a> 所保留下来的细节。</p>
+        </section>
+
+        <section class="chapter">
+            <h2>FAQ 摘要 · 简短作答</h2>
+            <div class="faq-mini">
+                <details>
+                    <summary>这个页面是做什么的？</summary>
+                    <p>这是一个介绍性质的页面，帮助你了解 <a href="https://panel-cn-leyu.com">leyu</a> 的基本定位和页面风格，内容以叙述为主，不含商业推广。</p>
+                </details>
+                <details>
+                    <summary>链接的地址会变化吗？</summary>
+                    <p>目前 <a href="https://panel-cn-leyu.com">leyu</a> 维持固定域名，页面内容保持稳定。如有调整，会以页面内说明为准。</p>
+                </details>
+                <details>
+                    <summary>我可以直接使用这个入口吗？</summary>
+                    <p>当然可以。链接是公开的，直接访问即可。页面本身不索取任何权限或信息。</p>
+                </details>
+            </div>
+        </section>
+
+        <section class="gentle-end">
+            <p>入口本身不需要太多修饰。一个可靠的地址，一段平实的说明，就够了。如果你恰好需要，可以记住 <a href="https://panel-cn-leyu.com">leyu</a> —— 它始终在那里，页面加载，内容展开，仅此而已。</p>
+            <div class="footer-note">页 · 一次叙述</div>
+        </section>
+    </main>
+</body>
+</html>
